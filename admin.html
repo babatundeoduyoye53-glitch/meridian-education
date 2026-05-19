@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Admin Dashboard — Meridian Education Group</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Meridian<span>.</span></div>
+    <div class="login-sub">Admin Portal</div>
+    <div class="fg">
+      <label>Username</label>
+      <input type="text" id="l-user" placeholder="admin" autocomplete="username"/>
+    </div>
+    <div class="fg">
+      <label>Password</label>
+      <input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password"/>
+    </div>
+    <button class="login-btn" onclick="doLogin()">Sign In</button>
+    <div class="login-err" id="login-err">Invalid username or password.</div>
+    <div class="login-hint">Demo credentials: <strong style="color:var(--gold)">admin</strong> / <strong style="color:var(--gold)">meridian2025</strong></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════ -->
+<div id="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">Meridian<span>.</span></div>
+      <div class="badge">Admin Dashboard</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Overview</div>
+      <a class="nav-item active" onclick="showTab('overview')" id="nav-overview">
+        <span class="nav-icon">📊</span> Overview
+      </a>
+
+      <div class="nav-section-label">Data</div>
+      <a class="nav-item" onclick="showTab('applications')" id="nav-applications">
+        <span class="nav-icon">🎓</span> Applications
+        <span class="nav-badge" id="badge-apps">0</span>
+      </a>
+      <a class="nav-item" onclick="showTab('enquiries')" id="nav-enquiries">
+        <span class="nav-icon">✉️</span> Enquiries
+        <span class="nav-badge red" id="badge-enq">0</span>
+      </a>
+      <a class="nav-item" onclick="showTab('subscribers')" id="nav-subscribers">
+        <span class="nav-icon">📧</span> Subscribers
+        <span class="nav-badge" id="badge-subs">0</span>
+      </a>
+
+      <div class="nav-section-label">Insights</div>
+      <a class="nav-item" onclick="showTab('analytics')" id="nav-analytics">
+        <span class="nav-icon">📈</span> Analytics
+      </a>
+      <a class="nav-item" onclick="showTab('activity')" id="nav-activity">
+        <span class="nav-icon">🕐</span> Activity Log
+        <span class="nav-badge" id="badge-log">0</span>
+      </a>
+
+      <div class="nav-section-label">Site</div>
+      <a class="nav-item" href="index.html" target="_blank">
+        <span class="nav-icon">🌐</span> View Website
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="admin-info">
+        <div class="admin-avatar">A</div>
+        <div>
+          <div class="admin-name">Administrator</div>
+          <div class="admin-role">Super Admin</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="mob-menu-btn" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topbar-title">Overview</div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbar-date"></span>
+        <button class="refresh-btn" onclick="refreshAll()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- ── OVERVIEW TAB ── -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-card-label">Total Applications</div>
+            <div class="stat-card-value" id="ov-total-apps">0</div>
+            <div class="stat-card-sub">All time submissions</div>
+          </div>
+          <div class="stat-card red">
+            <div class="stat-card-label">Pending Review</div>
+            <div class="stat-card-value" id="ov-pending">0</div>
+            <div class="stat-card-sub">Awaiting action</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-card-label">Enquiries</div>
+            <div class="stat-card-value" id="ov-enq">0</div>
+            <div class="stat-card-sub">Contact messages</div>
+          </div>
+          <div class="stat-card blue">
+            <div class="stat-card-label">Subscribers</div>
+            <div class="stat-card-value" id="ov-subs">0</div>
+            <div class="stat-card-sub">Newsletter list</div>
+          </div>
+        </div>
+
+        <!-- Recent Applications -->
+        <div class="section-head">
+          <div>
+            <h2>Recent Applications</h2>
+            <p>Latest 5 submissions</p>
+          </div>
+          <button class="btn-xs btn-xs-gold" onclick="showTab('applications')">View All →</button>
+        </div>
+        <div id="ov-recent-apps"></div>
+
+        <!-- Recent Enquiries -->
+        <div class="section-head" style="margin-top:32px">
+          <div>
+            <h2>Recent Enquiries</h2>
+            <p>Latest 5 messages</p>
+          </div>
+          <button class="btn-xs btn-xs-gold" onclick="showTab('enquiries')">View All →</button>
+        </div>
+        <div id="ov-recent-enq"></div>
+      </div>
+
+      <!-- ── APPLICATIONS TAB ── -->
+      <div class="tab-panel" id="tab-applications">
+        <div class="section-head">
+          <div>
+            <h2>Applications</h2>
+            <p id="apps-count-label">All submissions</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-xs btn-xs-ghost" onclick="exportAppsCSV()">⬇ Export CSV</button>
+            <button class="btn-xs btn-xs-red" onclick="clearData('mrd-applications','apps')">🗑 Clear All</button>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input class="search-input" id="apps-search" placeholder="Search by name, email, programme…" oninput="renderApps()"/>
+          <select class="filter-select" id="apps-filter" onchange="renderApps()">
+            <option value="all">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Offered">Offered</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <!-- Bulk action bar (shown when rows selected) -->
+        <div class="bulk-bar" id="bulk-bar">
+          <span id="bulk-count">0 selected</span>
+          <div class="bulk-actions">
+            <select class="filter-select" id="bulk-status" style="min-width:160px">
+              <option value="">Change status to…</option>
+              <option>Pending</option>
+              <option>Under Review</option>
+              <option>Shortlisted</option>
+              <option>Offered</option>
+              <option>Rejected</option>
+            </select>
+            <button class="btn-xs btn-xs-gold" onclick="bulkChangeStatus()">Apply</button>
+            <button class="btn-xs btn-xs-red" onclick="bulkDelete()">🗑 Delete Selected</button>
+            <button class="btn-xs btn-xs-ghost" onclick="clearSelection()">✕ Clear</button>
+          </div>
+        </div>
+        <div id="apps-table"></div>
+      </div>
+
+      <!-- ── ENQUIRIES TAB ── -->
+      <div class="tab-panel" id="tab-enquiries">
+        <div class="section-head">
+          <div>
+            <h2>Contact Enquiries</h2>
+            <p id="enq-count-label">All messages</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-xs btn-xs-red" onclick="clearData('mrd-enquiries','enq')">🗑 Clear All</button>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input class="search-input" id="enq-search" placeholder="Search by name, email, subject…" oninput="renderEnquiries()"/>
+          <select class="filter-select" id="enq-filter" onchange="renderEnquiries()">
+            <option value="all">All</option>
+            <option value="Unread">Unread</option>
+            <option value="Read">Read</option>
+          </select>
+        </div>
+        <div id="enq-table"></div>
+      </div>
+
+      <!-- ── SUBSCRIBERS TAB ── -->
+      <div class="tab-panel" id="tab-subscribers">
+        <div class="section-head">
+          <div>
+            <h2>Newsletter Subscribers</h2>
+            <p id="subs-count-label">Email list</p>
+          </div>
+          <div class="head-actions">
+            <button class="btn-xs btn-xs-ghost" onclick="exportSubscribers()">⬇ Export CSV</button>
+            <button class="btn-xs btn-xs-red" onclick="clearData('mrd-subscribers','subs')">🗑 Clear All</button>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input class="search-input" id="subs-search" placeholder="Search email…" oninput="renderSubscribers()"/>
+        </div>
+        <div id="subs-table"></div>
+      </div>
+
+      <!-- ── ANALYTICS TAB ── -->
+      <div class="tab-panel" id="tab-analytics">
+        <div class="section-head">
+          <div><h2>Analytics</h2><p>Data insights from all submissions</p></div>
+          <button class="refresh-btn" onclick="renderAnalytics()">↻ Refresh</button>
+        </div>
+
+        <!-- Top stat strip -->
+        <div class="analytics-strip" id="analytics-strip"></div>
+
+        <!-- Charts row 1 -->
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-title">Applications by Status</div>
+            <div class="chart-wrap"><canvas id="chart-status"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Applications by School</div>
+            <div class="chart-wrap"><canvas id="chart-school"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Charts row 2 -->
+        <div class="charts-row" style="margin-top:20px">
+          <div class="chart-card">
+            <div class="chart-title">Top 8 Nationalities</div>
+            <div class="chart-wrap"><canvas id="chart-nationality"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-title">Scholarship Interest</div>
+            <div class="chart-wrap"><canvas id="chart-scholarship"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Submissions timeline -->
+        <div class="chart-card" style="margin-top:20px">
+          <div class="chart-title">Submissions Over Time (last 14 days)</div>
+          <div class="chart-wrap chart-wide"><canvas id="chart-timeline"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVITY LOG TAB ── -->
+      <div class="tab-panel" id="tab-activity">
+        <div class="section-head">
+          <div><h2>Activity Log</h2><p>All admin actions recorded</p></div>
+          <div class="head-actions">
+            <button class="btn-xs btn-xs-ghost" onclick="exportLog()">⬇ Export</button>
+            <button class="btn-xs btn-xs-red" onclick="clearLog()">🗑 Clear Log</button>
+          </div>
+        </div>
+        <div class="search-bar">
+          <input class="search-input" id="log-search" placeholder="Search log…" oninput="renderLog()"/>
+          <select class="filter-select" id="log-filter" onchange="renderLog()">
+            <option value="all">All Actions</option>
+            <option value="status">Status Change</option>
+            <option value="delete">Delete</option>
+            <option value="bulk">Bulk Action</option>
+            <option value="note">Note Added</option>
+            <option value="login">Login</option>
+          </select>
+        </div>
+        <div id="log-table"></div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div><!-- /dashboard -->
+
+<!-- ══════════════════════════════════════════
+     APPLICATION DETAIL MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="app-modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="modal-name">Application Detail</h3>
+        <p id="modal-meta"></p>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+
+    <!-- Notes section inside modal -->
+    <div class="modal-notes" id="modal-notes-section">
+      <div class="modal-notes-title">Internal Notes</div>
+      <div class="notes-list" id="notes-list"></div>
+      <div class="notes-input-row">
+        <input type="text" class="notes-input" id="note-input" placeholder="Add a note… (press Enter)"/>
+        <button class="btn-xs btn-xs-gold" onclick="addNote()">Add</button>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <label style="font-size:11px;color:var(--dim);letter-spacing:1px;text-transform:uppercase">Status:</label>
+        <select class="status-select" id="modal-status" onchange="updateStatus()">
+          <option>Pending</option>
+          <option>Under Review</option>
+          <option>Shortlisted</option>
+          <option>Offered</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+      <button class="btn-xs btn-xs-red" onclick="deleteApp()">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ENQUIRY DETAIL MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="enq-modal" onclick="closeEnqModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3 id="enq-modal-name">Enquiry Detail</h3>
+        <p id="enq-modal-meta"></p>
+      </div>
+      <button class="modal-close" onclick="closeEnqModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="enq-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn-xs btn-xs-ghost" onclick="closeEnqModalDirect()">Close</button>
+      <button class="btn-xs btn-xs-red" onclick="deleteEnq()">🗑 Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

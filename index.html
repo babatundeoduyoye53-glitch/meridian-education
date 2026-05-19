@@ -1,0 +1,812 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Meridian Education Group — Excellence in higher education across five world-class institutions."/>
+<meta property="og:title" content="Meridian Education Group"/>
+<meta property="og:description" content="Shaping the leaders of tomorrow through excellence in education."/>
+<title>Meridian Education Group — Excellence in Higher Education</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PRELOADER
+══════════════════════════════════════════ -->
+<div id="preloader">
+  <div class="pre-logo">Meridian<span>.</span></div>
+  <div class="pre-bar"><div class="pre-bar-fill"></div></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCROLL PROGRESS
+══════════════════════════════════════════ -->
+<div id="scroll-progress"></div>
+
+<!-- ══════════════════════════════════════════
+     SEARCH OVERLAY
+══════════════════════════════════════════ -->
+<div id="search-overlay">
+  <button class="search-close-btn" onclick="toggleSearch(false)">✕</button>
+  <div class="search-inner">
+    <label>What are you looking for?</label>
+    <div class="search-wrap">
+      <input type="text" placeholder="e.g. MBA programme, admissions, scholarships…" autofocus id="searchInput"/>
+      <button class="search-submit">→</button>
+    </div>
+    <div class="search-hints">
+      <span>Try:</span>
+      <div class="search-hint-tag" onclick="searchFor('MBA')">MBA</div>
+      <div class="search-hint-tag" onclick="searchFor('Scholarships')">Scholarships</div>
+      <div class="search-hint-tag" onclick="searchFor('Admissions')">Admissions</div>
+      <div class="search-hint-tag" onclick="searchFor('Contact')">Contact</div>
+      <div class="search-hint-tag" onclick="searchFor('Open Days')">Open Days</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MOBILE MENU
+══════════════════════════════════════════ -->
+<div id="mob-menu">
+  <button class="mob-close" onclick="toggleMob(false)">✕</button>
+  <a class="mob-link" onclick="nav('home');toggleMob(false)">Home</a>
+  <a class="mob-link" onclick="nav('about');toggleMob(false)">About Us</a>
+  <a class="mob-link" onclick="nav('schools');toggleMob(false)">Our Schools</a>
+  <a class="mob-link" onclick="nav('admissions');toggleMob(false)">Admissions</a>
+  <a class="mob-link" onclick="nav('contact');toggleMob(false)">Contact</a>
+  <a class="mob-link" onclick="nav('admissions');toggleMob(false);scrollToForm()" style="color:var(--gold)">Apply Now</a>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-logo" onclick="nav('home')">Meridian<span>.</span></div>
+  <ul class="nav-links">
+    <li>
+      <a onclick="nav('about')" id="nl-about">Our Group <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a onclick="nav('about')">About Us</a>
+        <a onclick="nav('about')">Leadership Team</a>
+        <a onclick="nav('about')">Our Values</a>
+        <div class="dropdown-divider"></div>
+        <a onclick="nav('about')">Accreditations</a>
+        <a onclick="nav('about')">CSR &amp; Sustainability</a>
+      </div>
+    </li>
+    <li>
+      <a onclick="nav('schools')" id="nl-schools">Our Schools <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a onclick="nav('schools');filterPrograms('business')">Institute of Business</a>
+        <a onclick="nav('schools');filterPrograms('tech')">School of Technology</a>
+        <a onclick="nav('schools');filterPrograms('arts')">College of Arts</a>
+        <a onclick="nav('schools');filterPrograms('law')">Law &amp; Policy School</a>
+        <a onclick="nav('schools');filterPrograms('global')">Global Academy</a>
+      </div>
+    </li>
+    <li><a onclick="nav('admissions')" id="nl-admissions">Admissions</a></li>
+    <li><a onclick="nav('contact')" id="nl-contact">Contact</a></li>
+    <li><a onclick="toggleSearch(true)" style="cursor:pointer;color:rgba(255,255,255,.6);padding:8px 10px">🔍</a></li>
+    <li><a class="nav-cta" onclick="nav('admissions');scrollToForm()">Apply Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMob(true)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="slide s1 on"></div>
+      <div class="slide s2"></div>
+      <div class="slide s3"></div>
+      <div class="slide s4"></div>
+      <div class="slide s5"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">World-class education since 1987</div>
+      <h1 class="hero-h1">Shaping the<br/><em>Leaders</em> of Tomorrow</h1>
+      <p class="hero-sub">Meridian Education Group unites five prestigious institutions across three continents — committed to excellence, innovation, and the development of exceptional human potential.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold btn-lg" onclick="nav('admissions');scrollToForm()">Apply Now — 2025 Intake</button>
+        <button class="btn btn-outline btn-lg" onclick="nav('schools')">Explore Our Schools</button>
+      </div>
+    </div>
+    <div class="hero-dots">
+      <div class="dot on" onclick="goSlide(0)"></div>
+      <div class="dot" onclick="goSlide(1)"></div>
+      <div class="dot" onclick="goSlide(2)"></div>
+      <div class="dot" onclick="goSlide(3)"></div>
+      <div class="dot" onclick="goSlide(4)"></div>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="hero-scroll-line"></div></div>
+  </section>
+
+  <!-- ACCREDITATION TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <div class="ticker-item"><strong>AACSB</strong> Accredited</div>
+      <div class="ticker-item"><strong>QS</strong> Top 50 Globally</div>
+      <div class="ticker-item"><strong>EQUIS</strong> Certified</div>
+      <div class="ticker-item"><strong>Times HE</strong> World Rankings</div>
+      <div class="ticker-item"><strong>AMBA</strong> Accredited MBA</div>
+      <div class="ticker-item"><strong>ISO 9001</strong> Certified</div>
+      <div class="ticker-item"><strong>UN PRME</strong> Signatory</div>
+      <div class="ticker-item"><strong>110+</strong> Countries Represented</div>
+      <!-- duplicated for seamless loop -->
+      <div class="ticker-item"><strong>AACSB</strong> Accredited</div>
+      <div class="ticker-item"><strong>QS</strong> Top 50 Globally</div>
+      <div class="ticker-item"><strong>EQUIS</strong> Certified</div>
+      <div class="ticker-item"><strong>Times HE</strong> World Rankings</div>
+      <div class="ticker-item"><strong>AMBA</strong> Accredited MBA</div>
+      <div class="ticker-item"><strong>ISO 9001</strong> Certified</div>
+      <div class="ticker-item"><strong>UN PRME</strong> Signatory</div>
+      <div class="ticker-item"><strong>110+</strong> Countries Represented</div>
+    </div>
+  </div>
+
+  <div class="gold-rule"></div>
+
+  <!-- MISSION + STATS -->
+  <section class="mission">
+    <div class="mission-wrap">
+      <div class="reveal-left">
+        <span class="label">Our Mission</span>
+        <h2>Excellence is not a standard<br/>— <em class="gold italic">it's our culture</em></h2>
+        <p style="margin-top:22px">We believe transformative education begins with the right environment. At Meridian, <b>over 12,000 students from 110 countries</b> discover their potential guided by world-leading faculty.</p>
+        <p>Our commitment goes beyond degrees — we develop <b>well-rounded, globally-minded professionals</b> equipped with the insight and character to lead in a rapidly evolving world.</p>
+        <a class="mission-link" onclick="nav('about')">Discover our story</a>
+      </div>
+      <div class="stats-grid reveal-right">
+        <div class="stat-box"><div class="stat-num" data-count="12000">0</div><div class="stat-lbl">Active Students</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="70000">0</div><div class="stat-lbl">Alumni worldwide</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="110">0</div><div class="stat-lbl">Countries</div></div>
+        <div class="stat-box"><div class="stat-num" data-count="25">0</div><div class="stat-lbl">Campuses</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-rule"></div>
+
+  <!-- SCHOOLS CARDS -->
+  <section class="schools-sec">
+    <div class="sec-header">
+      <div class="reveal">
+        <span class="label">Our Schools</span>
+        <h2>Five <span>legendary</span> institutions</h2>
+      </div>
+      <p class="sec-header-right reveal">Each campus carries its own identity and programme focus — united by a single unwavering commitment to excellence.</p>
+    </div>
+    <div class="cards-wrap">
+      <div class="school-card reveal" onclick="nav('schools');filterPrograms('business')">
+        <span class="card-no">01</span><div class="card-ico">🏛️</div><span class="card-tag">Business</span>
+        <h3>Meridian Institute of Business</h3>
+        <p>A globally ranked business school offering MBA and Executive programmes designed for the next generation of corporate leaders.</p>
+        <span class="card-arrow">Explore School</span>
+      </div>
+      <div class="school-card reveal" onclick="nav('schools');filterPrograms('tech')">
+        <span class="card-no">02</span><div class="card-ico">💡</div><span class="card-tag">Technology</span>
+        <h3>Meridian School of Technology</h3>
+        <p>At the forefront of engineering, AI, and digital innovation — producing the problem-solvers the world urgently needs.</p>
+        <span class="card-arrow">Explore School</span>
+      </div>
+      <div class="school-card reveal" onclick="nav('schools');filterPrograms('arts')">
+        <span class="card-no">03</span><div class="card-ico">🎨</div><span class="card-tag">Arts & Design</span>
+        <h3>Meridian College of Arts</h3>
+        <p>Where creativity meets craft. Nurturing talent across design, media, performance, and visual communication.</p>
+        <span class="card-arrow">Explore School</span>
+      </div>
+      <div class="school-card reveal" onclick="nav('schools');filterPrograms('law')">
+        <span class="card-no">04</span><div class="card-ico">⚖️</div><span class="card-tag">Law & Policy</span>
+        <h3>Meridian Law & Policy School</h3>
+        <p>Training the advocates, arbitrators, and policymakers shaping legislation and justice for generations ahead.</p>
+        <span class="card-arrow">Explore School</span>
+      </div>
+      <div class="school-card card-wide reveal" onclick="nav('schools');filterPrograms('global')">
+        <div><span class="card-no">05</span><div class="card-ico">🌍</div><h3>Meridian Global Academy</h3></div>
+        <div><p>Our flagship international campus — offering interdisciplinary degrees that bridge continents, cultures, and disciplines. The first truly borderless educational experience, with campuses on four continents.</p><span class="card-arrow">Explore the Academy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testi-sec">
+    <div class="testi-wrap">
+      <span class="label" style="text-align:center;display:block;margin-bottom:40px">What our alumni say</span>
+      <div class="testi-slides">
+        <div class="testi-slide on">
+          <span class="quote-glyph">"</span>
+          <p class="testi-quote">Meridian didn't just give me a degree — it gave me a perspective that has shaped every decision I've made since leaving campus.</p>
+          <div class="testi-author">Adaeze Okafor</div>
+          <div class="testi-role">CEO, Apex Ventures · Class of 2019, Institute of Business</div>
+        </div>
+        <div class="testi-slide">
+          <span class="quote-glyph">"</span>
+          <p class="testi-quote">The quality of teaching at MeriTech is extraordinary. I left with both technical depth and the leadership skills to build a company from day one.</p>
+          <div class="testi-author">Kwame Asante</div>
+          <div class="testi-role">Founder, NovaTech Labs · Class of 2021, School of Technology</div>
+        </div>
+        <div class="testi-slide">
+          <span class="quote-glyph">"</span>
+          <p class="testi-quote">As an international student from France, I was welcomed into a community that felt like family. The Global Academy truly lives up to its name.</p>
+          <div class="testi-author">Isabelle Moreau</div>
+          <div class="testi-role">Senior Counsel, EU Commission · Class of 2017, Law & Policy</div>
+        </div>
+      </div>
+      <div class="testi-dots">
+        <div class="testi-dot on" onclick="goTesti(0)"></div>
+        <div class="testi-dot" onclick="goTesti(1)"></div>
+        <div class="testi-dot" onclick="goTesti(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="events-sec">
+    <div class="sec-header">
+      <div class="reveal">
+        <span class="label">Events & Open Days</span>
+        <h2>Visit our <span>campuses</span></h2>
+      </div>
+      <button class="btn btn-outline reveal" onclick="nav('contact')">View all events</button>
+    </div>
+    <div class="events-grid">
+      <div class="event-card reveal">
+        <div class="event-date"><div class="month">Jun</div><div class="day">14</div></div>
+        <div class="event-info"><span class="event-badge badge-open">Open Registration</span><h4>Global Open Day — Lagos Campus</h4><p>Tour the new Lagos facility, meet faculty, and learn about the 2025 intake across all five schools.</p><div class="event-meta">🕘 9:00 AM – 3:00 PM · In-Person & Virtual</div></div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-date"><div class="month">Jul</div><div class="day">02</div></div>
+        <div class="event-info"><span class="event-badge badge-soon">Filling Fast</span><h4>MBA Info Session — Institute of Business</h4><p>Learn everything about our 12-month and 24-month MBA programmes from the admissions director.</p><div class="event-meta">🕘 5:00 PM – 7:00 PM · Online (Zoom)</div></div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-date"><div class="month">Jul</div><div class="day">19</div></div>
+        <div class="event-info"><span class="event-badge badge-open">Open Registration</span><h4>Scholarship Application Workshop</h4><p>A guided session to help prospective students navigate the merit and need-based scholarship process.</p><div class="event-meta">🕘 2:00 PM – 4:00 PM · Online</div></div>
+      </div>
+      <div class="event-card reveal">
+        <div class="event-date"><div class="month">Aug</div><div class="day">07</div></div>
+        <div class="event-info"><span class="event-badge badge-full">Fully Booked</span><h4>Tech Campus Tour — School of Technology</h4><p>A behind-the-scenes look at our AI labs, robotics facilities, and innovation hub.</p><div class="event-meta">🕘 10:00 AM – 1:00 PM · In-Person Only</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCREDITATIONS -->
+  <section class="accred-sec">
+    <div class="accred-wrap">
+      <span class="label" style="text-align:center;display:block">Recognised globally</span>
+      <h2 class="serif" style="text-align:center;font-size:clamp(24px,3vw,38px);font-weight:600;color:var(--white);margin-top:8px">Our accreditations &amp; rankings</h2>
+      <div class="accred-grid">
+        <div class="accred-box"><div class="accred-logo">AACSB</div><div class="accred-sub">Business Accreditation</div></div>
+        <div class="accred-box"><div class="accred-logo">EQUIS</div><div class="accred-sub">EFMD Quality</div></div>
+        <div class="accred-box"><div class="accred-logo">AMBA</div><div class="accred-sub">MBA Accreditation</div></div>
+        <div class="accred-box"><div class="accred-logo">QS 48</div><div class="accred-sub">World University Rank</div></div>
+        <div class="accred-box"><div class="accred-logo">ISO</div><div class="accred-sub">ISO 9001 Certified</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-sec">
+    <div class="cta-inner">
+      <div class="reveal-left">
+        <span class="label">Business Solutions</span>
+        <h2>Unlock the <em>potential</em> within<br/>your organisation</h2>
+        <p>Meridian Business Solutions designs bespoke leadership development and executive education programmes for organisations ready to invest in their most valuable asset — their people.</p>
+      </div>
+      <div class="cta-btns reveal-right">
+        <button class="btn btn-gold">Explore Solutions</button>
+        <button class="btn btn-outline" onclick="nav('contact')">Get in Touch</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-rule"></div>
+
+  <!-- NEWS -->
+  <section class="news-sec">
+    <div class="sec-header">
+      <div class="reveal"><span class="label">Latest News</span><h2>From our <span>campuses</span></h2></div>
+      <button class="btn btn-outline reveal">View all news</button>
+    </div>
+    <div class="news-grid">
+      <div class="news-card reveal"><span class="news-tag">Rankings</span><h3>Meridian Business School Rises to #4 Globally in 2025 QS Rankings</h3><p>Our MBA programme has been recognised among the world's most rigorous and career-transforming degrees for the fourth consecutive year.</p><div class="news-foot"><span class="news-date">14 April 2025</span><span class="news-read">Read →</span></div></div>
+      <div class="news-card reveal"><span class="news-tag">Research</span><h3>New AI Ethics Research Centre Launched at MeriTech</h3><p>The centre will bring together scholars, practitioners, and policymakers to address the governance challenges of modern AI systems worldwide.</p><div class="news-foot"><span class="news-date">2 March 2025</span><span class="news-read">Read →</span></div></div>
+      <div class="news-card reveal"><span class="news-tag">Campus</span><h3>Meridian Global Academy Opens New Lagos Campus This September</h3><p>Expanding our footprint in West Africa, the new campus will welcome its inaugural cohort of 400 students in the 2025–26 academic year.</p><div class="news-foot"><span class="news-date">19 February 2025</span><span class="news-read">Read →</span></div></div>
+    </div>
+  </section>
+
+</div><!-- /home -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="label">About Meridian</span>
+      <h1>Built on <em>excellence,</em><br/>driven by purpose</h1>
+      <p>Since 1987, Meridian Education Group has been at the forefront of transformative higher education — shaping professionals who go on to lead industries, governments, and communities around the world.</p>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+
+  <!-- TIMELINE -->
+  <section class="timeline-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">Our history</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white);margin-bottom:56px">Three decades of <em class="gold italic">transformation</em></h2>
+    </div>
+    <div class="timeline-wrap">
+      <div class="tl-item reveal"><div class="tl-year">1987</div><h3>Founded in London</h3><p>Meridian was established with a single campus in London and a founding class of 120 students. The founding vision: make world-class education accessible to students from every background.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">1998</div><h3>International Expansion</h3><p>We opened our second campus in Dubai, becoming one of the first Western-accredited business schools in the Gulf region — a landmark moment for international education.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2006</div><h3>AACSB Accreditation Achieved</h3><p>After a rigorous three-year review, Meridian Institute of Business received AACSB accreditation — placing it among the top 5% of business schools worldwide.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2013</div><h3>School of Technology Founded</h3><p>Responding to the global demand for technology leadership, MeriTech was established. Within five years it would be ranked in the top 20 globally for computer science and AI.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2019</div><h3>The Global Academy Launches</h3><p>Our most ambitious project yet: a truly international degree programme with campuses in four countries, allowing students to study across continents in a single degree.</p></div>
+      <div class="tl-item reveal"><div class="tl-year">2024</div><h3>Lagos Campus Opens</h3><p>Recognising the explosive growth of Africa's talent economy, Meridian opened its Lagos campus — our largest investment on the continent and a symbol of our commitment to Africa's future.</p></div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="leadership-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">Our leadership</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white);margin-bottom:52px">The people who <em class="gold italic">drive us forward</em></h2>
+      <div class="team-grid">
+        <div class="team-card reveal"><div class="team-avatar">JM</div><h4>Prof. James Mercer</h4><div class="role">Group President & Chancellor</div><p>Former Dean of Oxford's Saïd Business School. 30 years in academic leadership across four continents.</p></div>
+        <div class="team-card reveal"><div class="team-avatar">AO</div><h4>Dr. Amara Osei</h4><div class="role">Chief Academic Officer</div><p>Harvard PhD. Former UNESCO education advisor. Architect of Meridian's global curriculum framework.</p></div>
+        <div class="team-card reveal"><div class="team-avatar">RK</div><h4>Ritu Kapoor</h4><div class="role">Chief Operating Officer</div><p>MBA from INSEAD. Led operational transformation across 18 institutions before joining Meridian in 2018.</p></div>
+        <div class="team-card reveal"><div class="team-avatar">DM</div><h4>Daniel Mbeki</h4><div class="role">Director, Africa Operations</div><p>Instrumental in establishing the Lagos campus. Widely regarded as Africa's foremost education strategist.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">What we stand for</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white)">Our <em class="gold italic">core values</em></h2>
+      <div class="values-grid">
+        <div class="value-card reveal"><div class="value-icon">🎯</div><h3>Academic Excellence</h3><p>We hold ourselves and our students to the highest standards. Every programme, every course, every classroom interaction is designed to stretch minds and build mastery.</p></div>
+        <div class="value-card reveal"><div class="value-icon">🌍</div><h3>Global Perspective</h3><p>With students from 110 countries, diversity is our greatest classroom. We believe the best ideas emerge from the collision of different cultures and worldviews.</p></div>
+        <div class="value-card reveal"><div class="value-icon">⚡</div><h3>Innovation</h3><p>We embrace change and equip our graduates to drive it. From AI labs to design studios, our campuses are places where tomorrow's solutions are imagined today.</p></div>
+        <div class="value-card reveal"><div class="value-icon">🤝</div><h3>Integrity</h3><p>Everything we do — from our research to our business partnerships — is grounded in honesty, transparency, and a commitment to doing what is right.</p></div>
+        <div class="value-card reveal"><div class="value-icon">💛</div><h3>Inclusion</h3><p>Talent has no postcode. We actively remove barriers to entry through scholarships, flexible study modes, and a culture where every student belongs.</p></div>
+        <div class="value-card reveal"><div class="value-icon">🌱</div><h3>Sustainability</h3><p>As a UN PRME signatory, we embed sustainability into our curricula, operations, and investment decisions. The planet's future is our responsibility.</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /about -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: SCHOOLS
+══════════════════════════════════════════ -->
+<div id="page-schools" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="label">Our Schools & Programmes</span>
+      <h1>Find your <em>perfect</em> programme</h1>
+      <p>Across five schools and 40+ degrees, Meridian offers world-class education in business, technology, arts, law, and international studies. Use the filter below to find your fit.</p>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+
+  <section style="background:var(--navy-deep);padding:80px 64px">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPrograms('all')">All Programmes</button>
+      <button class="filter-btn" onclick="filterPrograms('business')">🏛️ Business</button>
+      <button class="filter-btn" onclick="filterPrograms('tech')">💡 Technology</button>
+      <button class="filter-btn" onclick="filterPrograms('arts')">🎨 Arts</button>
+      <button class="filter-btn" onclick="filterPrograms('law')">⚖️ Law & Policy</button>
+      <button class="filter-btn" onclick="filterPrograms('global')">🌍 Global Academy</button>
+    </div>
+    <div class="programs-grid">
+      <!-- BUSINESS -->
+      <div class="program-card visible" data-cat="business"><div class="prog-school">Institute of Business</div><h3>BSc Business Administration</h3><p>A rigorous undergraduate degree covering strategy, finance, marketing, and leadership — preparing graduates for careers across every sector.</p><div class="prog-meta"><span>3 years</span><span>Full-time</span><span>From £18,500/yr</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="business"><div class="prog-school">Institute of Business</div><h3>MBA — Master of Business Administration</h3><p>Our flagship one-year intensive MBA for experienced professionals ready to make the leap into senior leadership or entrepreneurship.</p><div class="prog-meta"><span>12 months</span><span>Full-time</span><span>From £32,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="business"><div class="prog-school">Institute of Business</div><h3>Executive Education Programme</h3><p>Short, intensive programmes for senior executives seeking strategic insight without stepping away from their roles for extended periods.</p><div class="prog-meta"><span>4–8 weeks</span><span>Blended</span><span>From £8,500</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <!-- TECH -->
+      <div class="program-card visible" data-cat="tech"><div class="prog-school">School of Technology</div><h3>BSc Computer Science & Artificial Intelligence</h3><p>A cutting-edge undergraduate programme covering machine learning, software engineering, cybersecurity, and human-computer interaction.</p><div class="prog-meta"><span>3 years</span><span>Full-time</span><span>From £19,500/yr</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="tech"><div class="prog-school">School of Technology</div><h3>MSc Data Science & Analytics</h3><p>A postgraduate programme for those who want to master the tools and techniques that turn raw data into strategic advantage.</p><div class="prog-meta"><span>12 months</span><span>Full-time</span><span>From £24,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="tech"><div class="prog-school">School of Technology</div><h3>MEng Software Engineering</h3><p>A deep-dive engineering master's for those who want to architect complex systems and lead technical teams in high-growth environments.</p><div class="prog-meta"><span>12 months</span><span>Full-time</span><span>From £24,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <!-- ARTS -->
+      <div class="program-card visible" data-cat="arts"><div class="prog-school">College of Arts</div><h3>BA Fine Arts & Design Communication</h3><p>A creative undergraduate programme spanning visual art, graphic design, branding, and the theory of design in a digital world.</p><div class="prog-meta"><span>3 years</span><span>Full-time</span><span>From £16,500/yr</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="arts"><div class="prog-school">College of Arts</div><h3>MA Creative Industries Management</h3><p>Where business meets culture. This master's prepares graduates to lead creative organisations — from film studios to advertising agencies.</p><div class="prog-meta"><span>12 months</span><span>Full-time</span><span>From £20,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <!-- LAW -->
+      <div class="program-card visible" data-cat="law"><div class="prog-school">Law & Policy School</div><h3>LLB International Law</h3><p>A world-class law degree with a focus on international trade, human rights, corporate law, and arbitration across multiple jurisdictions.</p><div class="prog-meta"><span>3 years</span><span>Full-time</span><span>From £20,000/yr</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="law"><div class="prog-school">Law & Policy School</div><h3>LLM Public Policy & Governance</h3><p>Designed for those pursuing careers in government, NGOs, or international organisations. Combines law, economics, and political science.</p><div class="prog-meta"><span>12 months</span><span>Full-time</span><span>From £22,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <!-- GLOBAL -->
+      <div class="program-card visible" data-cat="global"><div class="prog-school">Global Academy</div><h3>BA International Studies & Diplomacy</h3><p>Study across three continents in a single degree — examining geopolitics, international development, and cross-cultural leadership.</p><div class="prog-meta"><span>3 years</span><span>Multi-campus</span><span>From £22,000/yr</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+      <div class="program-card visible" data-cat="global"><div class="prog-school">Global Academy</div><h3>MSc Global Leadership & Sustainability</h3><p>An ambitious postgraduate programme for those who want to lead organisations through the complexity of the global sustainability agenda.</p><div class="prog-meta"><span>12 months</span><span>Multi-campus</span><span>From £28,000</span></div><button class="btn btn-outline-gold btn-sm" onclick="nav('admissions');scrollToForm()">Apply Now</button></div>
+    </div>
+  </section>
+
+  <!-- FAQ / Entry Requirements -->
+  <section class="faq-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">Entry requirements</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white)">Everything you need to <em class="gold italic">qualify</em></h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <div class="faq-q">What academic qualifications do I need to apply? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>For undergraduate programmes, a minimum of 3 A-Levels (or equivalent international qualifications) at grades BBB or above is required. For postgraduate programmes, a recognised Bachelor's degree (2:1 or higher) from an accredited institution is required. Equivalent international qualifications are assessed on a case-by-case basis by our admissions panel.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What are the English language requirements? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Non-native English speakers must demonstrate English proficiency through IELTS (minimum 6.5 overall, no band below 6.0), TOEFL iBT (minimum 90), or equivalent. Native speakers from recognised English-medium education systems are typically exempt. Please contact admissions for your specific country's requirements.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do I need work experience to apply for the MBA? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes. The full-time MBA programme requires a minimum of 3 years of relevant post-qualification work experience. For the Executive MBA track, we require a minimum of 7 years including at least 3 in a management or leadership role. The admissions team is happy to advise if you're unsure whether your experience qualifies.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are scholarships available, and how do I apply? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Yes, Meridian offers a range of scholarships covering up to 50% of tuition fees, including merit-based awards, the Africa Excellence Scholarship, and need-based financial aid. Scholarship applications are reviewed alongside your main application — simply indicate your interest in the application form. Early applicants receive priority consideration.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can I study online or part-time? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Several programmes at Meridian are available in part-time and blended (online + campus) formats. The Executive Education programmes and some postgraduate degrees can be completed entirely online. Check individual programme pages for availability, or contact our admissions team who will help you identify the best study mode for your situation.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What documents do I need to submit with my application? <span class="faq-icon">+</span></div>
+        <div class="faq-a"><p>Required documents include: academic transcripts and certificates, a personal statement (300–500 words), two references (academic or professional), a copy of your passport/national ID, and proof of English language proficiency if applicable. MBA applicants should also submit an updated CV. All documents can be uploaded directly in the online application form.</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- /schools -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: ADMISSIONS
+══════════════════════════════════════════ -->
+<div id="page-admissions" class="page">
+
+  <div class="page-hero" style="padding-bottom:0">
+    <div class="page-hero-inner" style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+      <div>
+        <span class="label">Admissions 2025–26</span>
+        <h1>Begin your <em>journey</em> with Meridian</h1>
+        <p>Applications are now open. We welcome ambitious students from all backgrounds who are ready to challenge themselves and make a lasting impact in their chosen field.</p>
+        <button class="btn btn-gold btn-lg" style="margin-top:32px" onclick="scrollToForm()">Start Your Application</button>
+      </div>
+      <div class="adm-quickfacts">
+        <div class="fact-row"><span class="fact-lbl">Applications open</span><span class="fact-val">1 February 2025</span></div>
+        <div class="fact-row"><span class="fact-lbl">Early deadline</span><span class="fact-val">15 June 2025</span></div>
+        <div class="fact-row"><span class="fact-lbl">Final deadline</span><span class="fact-val">31 August 2025</span></div>
+        <div class="fact-row"><span class="fact-lbl">Intake</span><span class="fact-val">September 2025</span></div>
+        <div class="fact-row"><span class="fact-lbl">Programmes available</span><span class="fact-val">40+ across 5 schools</span></div>
+        <div class="fact-row"><span class="fact-lbl">Scholarships</span><span class="fact-val">Up to 50% tuition waiver</span></div>
+        <div class="fact-row"><span class="fact-lbl">Application fee</span><span class="fact-val">Free</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+
+  <!-- PROCESS -->
+  <section class="process-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">How to apply</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white)">Your application in <em class="gold italic">four steps</em></h2>
+    </div>
+    <div class="process-grid">
+      <div class="proc-step reveal" data-n="1"><div class="proc-num">01</div><h3>Submit Application</h3><p>Complete the online form with your personal details, academic history, chosen programme, and personal statement. Upload required documents.</p></div>
+      <div class="proc-step reveal" data-n="2"><div class="proc-num">02</div><h3>Application Review</h3><p>Our admissions panel reviews every application within 10 working days. Shortlisted applicants are notified and invited to interview.</p></div>
+      <div class="proc-step reveal" data-n="3"><div class="proc-num">03</div><h3>Interview & Assessment</h3><p>A 30-minute virtual or in-person interview with a faculty member, plus a short written assessment relevant to your chosen school.</p></div>
+      <div class="proc-step reveal" data-n="4"><div class="proc-num">04</div><h3>Offer & Enrolment</h3><p>Successful candidates receive a formal offer letter within 5 days of interview. Accept your place online and secure it with a deposit.</p></div>
+    </div>
+  </section>
+
+  <!-- KEY DATES -->
+  <section class="dates-sec">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">Important dates</span>
+      <h2 class="serif" style="font-size:clamp(26px,3.5vw,44px);font-weight:600;color:var(--white)">Key deadlines for <em class="gold italic">2025–26</em></h2>
+    </div>
+    <div class="dates-grid">
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Jun</div><div class="db-day">15</div></div><div class="date-info"><h4>Early Application Deadline</h4><p>Priority review and maximum scholarship consideration for all early applicants.</p></div></div>
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Jul</div><div class="db-day">31</div></div><div class="date-info"><h4>Interview Notifications</h4><p>All shortlisted candidates receive their interview invitations by this date.</p></div></div>
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Aug</div><div class="db-day">31</div></div><div class="date-info"><h4>Final Application Deadline</h4><p>Last date for applications. Late submissions may not be considered for all programmes.</p></div></div>
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Sep</div><div class="db-day">05</div></div><div class="date-info"><h4>Orientation Week</h4><p>New student induction and campus orientation across all Meridian institutions.</p></div></div>
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Sep</div><div class="db-day">15</div></div><div class="date-info"><h4>Semester One Begins</h4><p>Formal start of the 2025–26 academic year for all programmes.</p></div></div>
+      <div class="date-card reveal"><div class="date-badge"><div class="db-month">Oct</div><div class="db-day">01</div></div><div class="date-info"><h4>Scholarship Results</h4><p>Award notifications sent to all eligible applicants who submitted before the early deadline.</p></div></div>
+    </div>
+  </section>
+
+  <!-- APPLICATION FORM -->
+  <section class="form-sec" id="apply-form">
+    <div class="form-shell">
+      <span class="label">Online Application</span>
+      <h2 class="serif" style="font-size:clamp(28px,4vw,48px);font-weight:600;color:var(--white);margin-bottom:8px">Apply to <em class="gold italic">Meridian</em></h2>
+      <p style="font-size:14px;font-weight:300;color:var(--muted);line-height:1.85;margin-bottom:44px">Complete all four sections. Fields marked <span style="color:var(--gold)">*</span> are required. The application is free of charge.</p>
+
+      <!-- STEP BAR -->
+      <div class="step-bar" id="stepBar">
+        <div class="step-node active" id="sn1"><div class="step-circle">1</div><span>Personal</span></div>
+        <div class="step-line" id="sl1"></div>
+        <div class="step-node" id="sn2"><div class="step-circle">2</div><span>Academic</span></div>
+        <div class="step-line" id="sl2"></div>
+        <div class="step-node" id="sn3"><div class="step-circle">3</div><span>Programme</span></div>
+        <div class="step-line" id="sl3"></div>
+        <div class="step-node" id="sn4"><div class="step-circle">4</div><span>Review</span></div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="f-success" id="f-success">
+        <div class="ico">🎓</div>
+        <h3>Application Received!</h3>
+        <p>Thank you for applying to Meridian Education Group. We'll review your application within <strong style="color:var(--gold)">10 working days</strong>. A confirmation has been sent to your email address.</p>
+        <button class="btn btn-gold" onclick="nav('home')">Return to Home</button>
+      </div>
+
+      <!-- PANEL 1: PERSONAL -->
+      <div class="f-panel active" id="fp1">
+        <div class="f-row">
+          <div class="fg" id="fg-fn"><label>First Name <span class="req">*</span></label><input type="text" id="fn" placeholder="e.g. Adaeze"/><span class="err-msg">Required</span></div>
+          <div class="fg" id="fg-ln"><label>Last Name <span class="req">*</span></label><input type="text" id="ln" placeholder="e.g. Okafor"/><span class="err-msg">Required</span></div>
+        </div>
+        <div class="f-row">
+          <div class="fg" id="fg-em"><label>Email Address <span class="req">*</span></label><input type="email" id="em" placeholder="you@example.com"/><span class="err-msg">Enter a valid email</span></div>
+          <div class="fg" id="fg-ph"><label>Phone Number <span class="req">*</span></label><input type="tel" id="ph" placeholder="+234 800 000 0000"/><span class="err-msg">Required</span></div>
+        </div>
+        <div class="f-row three">
+          <div class="fg" id="fg-db"><label>Date of Birth <span class="req">*</span></label><input type="date" id="db"/><span class="err-msg">Required</span></div>
+          <div class="fg" id="fg-nt"><label>Nationality <span class="req">*</span></label>
+            <select id="nt"><option value="">Select country</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>India</option><option>France</option><option>Germany</option><option>China</option><option>Brazil</option><option>Other</option></select>
+            <span class="err-msg">Required</span></div>
+          <div class="fg"><label>Gender (Optional)</label><select id="gd"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Non-binary</option><option>Other</option></select></div>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label>City of Residence</label><input type="text" id="ct" placeholder="e.g. Lagos"/></div>
+          <div class="fg"><label>How did you hear about us?</label><select id="ref"><option value="">Select one</option><option>Social Media</option><option>Google Search</option><option>Alumni Referral</option><option>Education Fair</option><option>Agent / Counsellor</option><option>News / Press</option><option>Other</option></select></div>
+        </div>
+        <div class="f-nav"><div></div><button class="btn btn-gold" onclick="nextP(1)">Next: Academic Background →</button></div>
+      </div>
+
+      <!-- PANEL 2: ACADEMIC -->
+      <div class="f-panel" id="fp2">
+        <div class="f-row">
+          <div class="fg" id="fg-ps"><label>Most Recent School/University <span class="req">*</span></label><input type="text" id="ps" placeholder="e.g. University of Lagos"/><span class="err-msg">Required</span></div>
+          <div class="fg" id="fg-pd"><label>Degree / Qualification <span class="req">*</span></label><input type="text" id="pd" placeholder="e.g. B.Sc. Economics"/><span class="err-msg">Required</span></div>
+        </div>
+        <div class="f-row three">
+          <div class="fg" id="fg-gr"><label>Grade / GPA / Class <span class="req">*</span></label><input type="text" id="gr" placeholder="e.g. 2:1 / 3.7 GPA"/><span class="err-msg">Required</span></div>
+          <div class="fg"><label>Graduation Year</label><input type="number" id="gy" placeholder="e.g. 2023" min="1990" max="2026"/></div>
+          <div class="fg"><label>English Proficiency</label><select id="ep"><option value="">Select</option><option>Native speaker</option><option>IELTS 7.0+</option><option>IELTS 6.0–6.9</option><option>TOEFL 100+</option><option>TOEFL 90–99</option><option>Other certificate</option></select></div>
+        </div>
+        <div class="f-row full">
+          <div class="fg"><label>Work Experience (Optional)</label><textarea id="we" placeholder="Briefly describe any relevant work or internship experience. Leave blank if none."></textarea></div>
+        </div>
+        <div class="f-row full">
+          <div class="fg">
+            <label>Upload Documents <span class="hint">(Transcripts, Certificates, ID — PDF/JPG, max 5MB each)</span></label>
+            <div class="upload-box">
+              <input type="file" id="fu" multiple accept=".pdf,.jpg,.jpeg,.png" onchange="handleUpload(this)"/>
+              <p style="font-size:26px;margin-bottom:10px">📎</p>
+              <p><b>Click to upload</b> or drag &amp; drop</p>
+              <small>PDF, JPG, PNG · Max 5MB per file</small>
+            </div>
+            <div class="file-list" id="flist"></div>
+          </div>
+        </div>
+        <div class="f-nav"><button class="btn btn-outline" onclick="prevP(2)">← Back</button><button class="btn btn-gold" onclick="nextP(2)">Next: Programme & Statement →</button></div>
+      </div>
+
+      <!-- PANEL 3: PROGRAMME -->
+      <div class="f-panel" id="fp3">
+        <div class="f-row">
+          <div class="fg" id="fg-sc"><label>Preferred School <span class="req">*</span></label>
+            <select id="sc"><option value="">Select a school</option><option>Meridian Institute of Business</option><option>Meridian School of Technology</option><option>Meridian College of Arts</option><option>Meridian Law & Policy School</option><option>Meridian Global Academy</option></select>
+            <span class="err-msg">Required</span></div>
+          <div class="fg" id="fg-pr"><label>Preferred Programme <span class="req">*</span></label>
+            <select id="pr"><option value="">Select a programme</option><option>BSc Business Administration</option><option>MBA (Master of Business Administration)</option><option>Executive Education</option><option>BSc Computer Science & AI</option><option>MSc Data Science</option><option>MEng Software Engineering</option><option>BA Fine Arts & Design</option><option>MA Creative Industries Management</option><option>LLB International Law</option><option>LLM Public Policy</option><option>BA International Studies</option><option>MSc Global Leadership</option></select>
+            <span class="err-msg">Required</span></div>
+        </div>
+        <div class="f-row">
+          <div class="fg"><label>Study Mode</label><select id="sm"><option>Full-time</option><option>Part-time</option><option>Online / Distance</option><option>Multi-campus (Global Academy)</option></select></div>
+          <div class="fg"><label>Scholarship Interest</label><select id="sk"><option value="">Not applying for scholarship</option><option>Merit-based Scholarship</option><option>Need-based Financial Aid</option><option>Africa Excellence Award</option><option>Sports & Leadership Scholarship</option></select></div>
+        </div>
+        <div class="f-row full">
+          <div class="fg" id="fg-st"><label>Personal Statement <span class="req">*</span> <span class="hint">(300–500 words)</span></label>
+            <textarea id="st" style="min-height:180px" oninput="updateWC()" placeholder="In 300–500 words, describe: (1) Why you want to study this programme, (2) Your career goals and how this degree will help, and (3) A challenge you've overcome that demonstrates your character."></textarea>
+            <span id="wc" class="hint">0 / 500 words</span>
+            <span class="err-msg">Minimum 50 words required</span></div>
+        </div>
+        <div class="chk-row">
+          <input type="checkbox" id="tc"/>
+          <label for="tc">I confirm all information is accurate and I agree to Meridian's <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>. <span style="color:var(--gold)">*</span></label>
+        </div>
+        <div class="f-nav"><button class="btn btn-outline" onclick="prevP(3)">← Back</button><button class="btn btn-gold" onclick="nextP(3)">Review Application →</button></div>
+      </div>
+
+      <!-- PANEL 4: REVIEW -->
+      <div class="f-panel" id="fp4">
+        <p style="font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.8">Please review your application carefully before submitting. Click <b style="color:var(--white)">Back</b> to make changes.</p>
+        <div class="review-block"><h4>Personal Information</h4>
+          <div class="review-row">
+            <div class="rv"><div class="k">Full Name</div><div class="v" id="rv-name">—</div></div>
+            <div class="rv"><div class="k">Email</div><div class="v" id="rv-email">—</div></div>
+            <div class="rv"><div class="k">Phone</div><div class="v" id="rv-phone">—</div></div>
+            <div class="rv"><div class="k">Nationality</div><div class="v" id="rv-nat">—</div></div>
+            <div class="rv"><div class="k">Date of Birth</div><div class="v" id="rv-dob">—</div></div>
+            <div class="rv"><div class="k">City</div><div class="v" id="rv-city">—</div></div>
+          </div>
+        </div>
+        <div class="review-block"><h4>Academic Background</h4>
+          <div class="review-row">
+            <div class="rv"><div class="k">Previous School</div><div class="v" id="rv-school">—</div></div>
+            <div class="rv"><div class="k">Qualification</div><div class="v" id="rv-deg">—</div></div>
+            <div class="rv"><div class="k">Grade / GPA</div><div class="v" id="rv-grade">—</div></div>
+            <div class="rv"><div class="k">English Proficiency</div><div class="v" id="rv-ep">—</div></div>
+          </div>
+        </div>
+        <div class="review-block"><h4>Programme Choice</h4>
+          <div class="review-row">
+            <div class="rv"><div class="k">School</div><div class="v" id="rv-sc">—</div></div>
+            <div class="rv"><div class="k">Programme</div><div class="v" id="rv-pr">—</div></div>
+            <div class="rv"><div class="k">Study Mode</div><div class="v" id="rv-sm">—</div></div>
+            <div class="rv"><div class="k">Scholarship</div><div class="v" id="rv-sk">—</div></div>
+          </div>
+        </div>
+        <div class="f-nav"><button class="btn btn-outline" onclick="prevP(4)">← Back</button><button class="btn btn-gold btn-lg" onclick="submitApp()">Submit Application ✓</button></div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- /admissions -->
+
+<!-- ══════════════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="label">Get in Touch</span>
+      <h1>We're here to <em>help you</em></h1>
+      <p>Whether you have questions about admissions, programmes, partnerships, or press enquiries — our team is ready to assist. Reach us through any of the channels below.</p>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+
+  <section style="background:var(--navy-deep);padding:80px 64px">
+    <div style="max-width:1200px;margin:0 auto">
+      <span class="label">Contact channels</span>
+      <div class="contact-info-grid" style="margin-top:44px">
+        <div class="contact-box reveal"><div class="ico">🎓</div><h3>Admissions Office</h3><a href="mailto:admissions@meridian.edu">admissions@meridian.edu</a><a href="tel:+441234567890">+44 (0) 123 456 7890</a><p style="margin-top:12px">Mon–Fri, 9:00 AM – 5:30 PM GMT<br/>Avg. response time: 24 hours</p></div>
+        <div class="contact-box reveal"><div class="ico">🏢</div><h3>General Enquiries</h3><a href="mailto:info@meridian.edu">info@meridian.edu</a><a href="tel:+441234567891">+44 (0) 123 456 7891</a><p style="margin-top:12px">For partnerships, corporate training,<br/>and general group information.</p></div>
+        <div class="contact-box reveal"><div class="ico">📰</div><h3>Press & Media</h3><a href="mailto:press@meridian.edu">press@meridian.edu</a><a href="tel:+441234567892">+44 (0) 123 456 7892</a><p style="margin-top:12px">For media enquiries, interview requests,<br/>and press accreditation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-form-sec">
+    <div class="contact-inner">
+      <div class="contact-form-block reveal-left">
+        <span class="label">Send us a message</span>
+        <h2>We'll get back to you<br/><em class="gold italic">within 24 hours</em></h2>
+        <p>Fill in the form and one of our team members will be in touch shortly. For urgent admissions queries, please call our office directly.</p>
+        <div class="f-row" style="margin-bottom:16px">
+          <div class="fg"><label>Your Name <span class="req">*</span></label><input type="text" id="cn" placeholder="Full name"/></div>
+          <div class="fg"><label>Email Address <span class="req">*</span></label><input type="email" id="ce" placeholder="your@email.com"/></div>
+        </div>
+        <div class="fg" style="margin-bottom:16px"><label>Subject</label><select id="cs"><option>Admissions Enquiry</option><option>Programme Information</option><option>Scholarship Query</option><option>Corporate / Business Solutions</option><option>Media / Press</option><option>Other</option></select></div>
+        <div class="fg" style="margin-bottom:24px"><label>Message <span class="req">*</span></label><textarea id="cm" style="min-height:140px" placeholder="Tell us how we can help you…"></textarea></div>
+        <button class="btn btn-gold" onclick="submitContact()">Send Message</button>
+        <div class="contact-success" id="c-success"><p>✓ Thank you! Your message has been sent. We'll be in touch within 24 hours.</p></div>
+      </div>
+      <div class="reveal-right">
+        <span class="label">Our campuses</span>
+        <h2 class="serif" style="font-size:28px;font-weight:600;color:var(--white);margin-bottom:28px">Find us <em class="gold italic">globally</em></h2>
+        <div class="campus-list">
+          <div class="campus-item"><div class="flag">🇬🇧</div><h4>London (HQ)</h4><p>30 Meridian Square, Canary Wharf<br/>London, E14 5AB, United Kingdom</p></div>
+          <div class="campus-item"><div class="flag">🇦🇪</div><h4>Dubai</h4><p>Meridian Tower, DIFC<br/>Dubai, United Arab Emirates</p></div>
+          <div class="campus-item"><div class="flag">🇳🇬</div><h4>Lagos</h4><p>12 Meridian Way, Victoria Island<br/>Lagos, Nigeria</p></div>
+          <div class="campus-item"><div class="flag">🇸🇬</div><h4>Singapore</h4><p>1 Meridian Crescent, Marina Bay<br/>Singapore, 018956</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- /contact -->
+
+<!-- ══════════════════════════════════════════
+     SHARED FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="newsletter-bar">
+    <div>
+      <h3>Stay in the loop</h3>
+      <p>Get the latest news, open days, and scholarship announcements delivered directly to your inbox. No spam, ever.</p>
+    </div>
+    <div>
+      <div class="nl-form">
+        <input type="email" id="nl-email" placeholder="Enter your email address"/>
+        <button onclick="subNewsletter()">Subscribe</button>
+      </div>
+      <div class="nl-ok" id="nl-ok">✓ You're subscribed. Welcome to the Meridian community.</div>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div>
+      <div class="nav-logo" style="cursor:default">Meridian<span style="color:var(--gold)">.</span></div>
+      <p class="f-brand-desc">A world-leading education group committed to developing exceptional professionals across five prestigious institutions and 25+ campuses worldwide. Founded 1987.</p>
+      <div class="f-socials">
+        <a class="f-social">in</a>
+        <a class="f-social">𝕏</a>
+        <a class="f-social">f</a>
+        <a class="f-social">▶</a>
+        <a class="f-social">📸</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Our Group</h4>
+      <ul>
+        <li><a onclick="nav('about')">About Us</a></li>
+        <li><a onclick="nav('about')">Leadership</a></li>
+        <li><a onclick="nav('about')">Our Values</a></li>
+        <li><a onclick="nav('about')">Accreditations</a></li>
+        <li><a onclick="nav('about')">CSR & Sustainability</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Admissions</h4>
+      <ul>
+        <li><a onclick="nav('admissions');scrollToForm()">Apply Now</a></li>
+        <li><a onclick="nav('admissions')">Key Dates</a></li>
+        <li><a onclick="nav('schools')">Entry Requirements</a></li>
+        <li><a onclick="nav('admissions')">Scholarships</a></li>
+        <li><a onclick="nav('schools')">All Programmes</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a onclick="nav('contact')">Contact Us</a></li>
+        <li><a>Work for Us</a></li>
+        <li><a onclick="nav('contact')">Press & Media</a></li>
+        <li><a>Alumni Network</a></li>
+        <li><a>The Foundation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Meridian Education Group Ltd. All rights reserved. Registered in England & Wales.</p>
+    <div class="f-legal">
+      <a>Privacy Policy</a>
+      <a>Cookie Policy</a>
+      <a>Legal Notice</a>
+      <a>Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<!-- COOKIE BANNER -->
+<div id="cookie">
+  <p>We use cookies to enhance your experience, personalise content, and analyse traffic. By clicking <b style="color:var(--white)">"Accept All"</b>, you consent to our use of cookies. <a>Learn more</a>.</p>
+  <div class="cookie-btns">
+    <button class="c-decline" onclick="cookieChoice(false)">Decline</button>
+    <button class="c-accept" onclick="cookieChoice(true)">Accept All</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
